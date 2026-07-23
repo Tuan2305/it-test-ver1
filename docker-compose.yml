@@ -1,0 +1,11 @@
+services:
+  pii-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ""  # Biến môi trường build-time cho VITE
+        VITE_DES_ENCRYPT_KEY: ""
+    ports:
+      - '3000:80'
+    restart: unless-stopped
